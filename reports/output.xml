@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.14.0 on win32)" generated="2026-05-23T13:18:34.018681" rpa="false" schemaversion="5">
+<suite id="s1" name="Dummyjson Api Tests" source="C:\Users\patilanu\PycharmProjects\robot_api_tests\tests\dummyjson_api_tests.robot">
+<kw name="Create API Session" owner="common_keywords" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-23T13:18:34.918872" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-23T13:18:34.918641" elapsed="0.000267"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:34.919256" level="INFO">Creating Session using : alias=dummyjson, url=https://dummyjson.com, headers={'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>dummyjson</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-23T13:18:34.919021" elapsed="0.000392"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:34.918210" elapsed="0.001261"/>
+</kw>
+<test id="s1-t1" name="01 GET Product Returns HTTP 200" line="9">
+<kw name="GET Product Should Return 200" owner="product_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:43.030561" level="INFO">GET Request : url=https://dummyjson.com/products/1 
+ path_url=/products/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:43.030689" level="INFO">GET Response : url=https://dummyjson.com/products/1 
+ status=200, reason=OK 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=DfCEhvGY4vU3m8KTtaiA09DsyLnwGJ%2BbBbPF2I5fUiF6Ks5bF%2FKyjo7rjTUFZi9m6%2ByIHr0ZdtXqTdUI8oeLiivZsNxzsQbmSAEad2QW2XtxP1uQ52ChHJ929iX54CvDWGhPXz5vQQBzlpNG"}]}', 'etag': 'W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '99', 'x-ratelimit-reset': '1779283629', 'x-xss-protection': '1; mode=block', 'Age': '251495', 'Cache-Control': 'no-store', 'cf-cache-status': 'HIT', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a003a956dae4dba5-FRA'} 
+ body={"id":1,"title":"Essence Mascara Lash Princess","description":"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.","category":"beauty","price":9.99,"discountPercentage":10.48,"rating":2.56,"stock":99,"tags":["beauty","mascara"],"brand":"Essence","sku":"BEA-ESS-ESS-001","weight":4,"dimensions":{"width":15.14,"height":13.08,"depth":22.99},"warrantyInformation":"1 week warranty","shippingInformation":"Ships in 3-5 business days","availabilityStatus":"In Stock","reviews":[{"rating":3,"comment":"Would not recommend!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"},{"rating":4,"comment":"Very satisfied!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Lucas Gordon","reviewerEmail":"lucas.gordon@x.dummyjson.com"},{"rating":5,"comment":"Highly impressed!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"}],"returnPolicy":"No return policy","minimumOrderQuantity":48,"meta":{"createdAt":"2025-04-30T09:41:02.053Z","updatedAt":"2025-04-30T09:41:02.053Z","barcode":"5784719087687","qrCode":"https://cdn.dummyjson.com/public/qr-code.png"},"images":["https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"],"thumbnail":"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"} 
+ </msg>
+<msg time="2026-05-23T13:18:43.030819" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>dummyjson</arg>
+<arg>${PRODUCT_PATH}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:34.920208" elapsed="8.110631"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.032161" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.031159" elapsed="0.001056"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.032760" level="INFO">${body} = {'id': 1, 'title': 'Essence Mascara Lash Princess', 'description': 'The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes wit...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.032335" elapsed="0.000452"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.032889" elapsed="0.000120"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>title</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.033086" elapsed="0.000086"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>price</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.033253" elapsed="0.000086"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.033516" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${body}[id]</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.033406" elapsed="0.000151"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.033704" level="INFO">Length is 29.</msg>
+<arg>${body}[title]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.033625" elapsed="0.000105"/>
+</kw>
+<kw name="Get Product Response Schema" owner="schema_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.034190" level="INFO">${schema} = {'type': 'object', 'required': ['id', 'title', 'price'], 'properties': {'id': {'type': 'integer'}, 'title': {'type': 'string'}, 'price': {'type': 'number'}}}</msg>
+<var>${schema}</var>
+<arg>{"type": "object", "required": ["id", "title", "price"], "properties": {"id": {"type": "integer"}, "title": {"type": "string"}, "price": {"type": "number"}}}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.034040" elapsed="0.000169"/>
+</kw>
+<return>
+<value>${schema}</value>
+<status status="PASS" start="2026-05-23T13:18:43.034247" elapsed="0.000046"/>
+</return>
+<msg time="2026-05-23T13:18:43.034399" level="INFO">${schema} = {'type': 'object', 'required': ['id', 'title', 'price'], 'properties': {'id': {'type': 'integer'}, 'title': {'type': 'string'}, 'price': {'type': 'number'}}}</msg>
+<var>${schema}</var>
+<status status="PASS" start="2026-05-23T13:18:43.033883" elapsed="0.000533"/>
+</kw>
+<kw name="Validate Json Schema" owner="schema_validator">
+<arg>${body}</arg>
+<arg>${schema}</arg>
+<doc>Validate a JSON-like response body against a JSON schema.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.034480" elapsed="0.001400"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:34.920037" elapsed="8.115895"/>
+</kw>
+<doc>Validate basic GET /products/1 response and key product fields.</doc>
+<tag>get</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-05-23T13:18:34.919520" elapsed="8.116791"/>
+</test>
+<test id="s1-t2" name="02 GET Product With ETag Returns HTTP 304" line="14">
+<kw name="GET Product With ETag Should Return 304" owner="product_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:43.057890" level="INFO">GET Request : url=https://dummyjson.com/products/1 
+ path_url=/products/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:43.057989" level="INFO">GET Response : url=https://dummyjson.com/products/1 
+ status=200, reason=OK 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Qj2um70pfwzUYj5w4pjvqAbT9nXht0FkMU%2Fghim8vS2tDEnJ95Tizta7g6pgJRhjC3soTIPA0cmBrEZfOD3VL93KTmYQLVyN3MMpCFXZ804Xw0Fytr%2BBS0YoT%2BLl%2BiBAp19qPAhS9P9YYIwl"}]}', 'etag': 'W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '99', 'x-ratelimit-reset': '1779283629', 'x-xss-protection': '1; mode=block', 'Age': '251495', 'Cache-Control': 'no-store', 'cf-cache-status': 'HIT', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a003a9570b5edba5-FRA'} 
+ body={"id":1,"title":"Essence Mascara Lash Princess","description":"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.","category":"beauty","price":9.99,"discountPercentage":10.48,"rating":2.56,"stock":99,"tags":["beauty","mascara"],"brand":"Essence","sku":"BEA-ESS-ESS-001","weight":4,"dimensions":{"width":15.14,"height":13.08,"depth":22.99},"warrantyInformation":"1 week warranty","shippingInformation":"Ships in 3-5 business days","availabilityStatus":"In Stock","reviews":[{"rating":3,"comment":"Would not recommend!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"},{"rating":4,"comment":"Very satisfied!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Lucas Gordon","reviewerEmail":"lucas.gordon@x.dummyjson.com"},{"rating":5,"comment":"Highly impressed!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"}],"returnPolicy":"No return policy","minimumOrderQuantity":48,"meta":{"createdAt":"2025-04-30T09:41:02.053Z","updatedAt":"2025-04-30T09:41:02.053Z","barcode":"5784719087687","qrCode":"https://cdn.dummyjson.com/public/qr-code.png"},"images":["https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"],"thumbnail":"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"} 
+ </msg>
+<msg time="2026-05-23T13:18:43.058104" level="INFO">${first_response} = &lt;Response [200]&gt;</msg>
+<var>${first_response}</var>
+<arg>dummyjson</arg>
+<arg>${PRODUCT_PATH}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.037077" elapsed="0.021047"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-23T13:18:43.058722" level="INFO">${etag} = W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"</msg>
+<var>${etag}</var>
+<arg>${first_response.headers}</arg>
+<arg>ETag</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.058257" elapsed="0.000513"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.059051" level="INFO">Length is 35.</msg>
+<arg>${etag}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.058929" elapsed="0.000151"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.059825" level="INFO">${headers} = {'If-None-Match': 'W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"'}</msg>
+<var>${headers}</var>
+<arg>If-None-Match=${etag}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.059161" elapsed="0.000686"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:43.082044" level="INFO">GET Request : url=https://dummyjson.com/products/1 
+ path_url=/products/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'If-None-Match': 'W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:43.082129" level="INFO">GET Response : url=https://dummyjson.com/products/1 
+ status=304, reason=Not Modified 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'x-xss-protection': '1; mode=block', 'Age': '251495', 'etag': 'W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '99', 'x-ratelimit-reset': '1779283629', 'Cache-Control': 'no-store', 'cf-cache-status': 'HIT', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=jl6myTuYy%2FJF5wU%2FZ7nPEyNSFRUowF4YP%2BqZgm54kiQl24uk5LafJ3%2F6aV4A%2FXOFTgOV2P%2Fxcee%2FVmDsTDu6BXCRe3M1vW0NVB51PH4uZt6IjEdaUFHn4A4%2Bw6MJsgf675s4DegQGbOikc1p"}]}', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Server': 'cloudflare', 'CF-RAY': 'a003a9573bc8dba5-FRA'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:43.082230" level="INFO">${response} = &lt;Response [304]&gt;</msg>
+<var>${response}</var>
+<arg>dummyjson</arg>
+<arg>${PRODUCT_PATH}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.059931" elapsed="0.022321"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.082750" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>304</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.082386" elapsed="0.000402"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${response.reason}</arg>
+<arg>Not Modified</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.082866" elapsed="0.000293"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:43.036923" elapsed="0.046296"/>
+</kw>
+<doc>Validate conditional GET with ETag returns 304 Not Modified.</doc>
+<tag>cache</tag>
+<tag>get</tag>
+<status status="PASS" start="2026-05-23T13:18:43.036577" elapsed="0.047153"/>
+</test>
+<test id="s1-t3" name="03 GET Auth Me Without Token Returns HTTP 401" line="19">
+<kw name="GET Auth Me Without Token Should Return 401" owner="auth_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:43.202811" level="INFO">GET Request : url=https://dummyjson.com/auth/me 
+ path_url=/auth/me 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:43.202957" level="INFO">GET Response : url=https://dummyjson.com/auth/me 
+ status=401, reason=Unauthorized 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '38', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'etag': 'W/"26-TtDLQtfPAa5hR/eRnAb5xDEDYiA"', 'Set-Cookie': 'accessToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT, refreshToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '99', 'x-ratelimit-reset': '1779535133', 'x-xss-protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2BSWYPGKkS%2BDfIzRKngi5Nyd9p2a8JQVatRHzm4SXNJAvNrYXMSTXFzuqCovfNBwHf8%2B9U9E7HMGMwnB1eM%2F6KwqOs%2Bl2y7kJRRIwd9pp%2BnxUKGm9JVTYaKwkhjhluFGhRQguAqD6gQqTy5bQ"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a003a9575c2cdba5-FRA'} 
+ body={"message":"Access Token is required"} 
+ </msg>
+<msg time="2026-05-23T13:18:43.203121" level="INFO">${response} = &lt;Response [401]&gt;</msg>
+<var>${response}</var>
+<arg>dummyjson</arg>
+<arg>${AUTH_ME_PATH}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.085171" elapsed="0.117993"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.204782" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>401</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.203472" elapsed="0.001427"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.205428" level="INFO">${body} = {'message': 'Access Token is required'}</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.205116" elapsed="0.000343"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>message</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.205575" elapsed="0.000141"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.205934" level="INFO">Length is 24.</msg>
+<arg>${body}[message]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.205819" elapsed="0.000155"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:43.084996" elapsed="0.121035"/>
+</kw>
+<doc>Validate protected endpoint returns 401 when no bearer token is sent.</doc>
+<tag>auth</tag>
+<tag>get</tag>
+<status status="PASS" start="2026-05-23T13:18:43.084503" elapsed="0.122318"/>
+</test>
+<test id="s1-t4" name="04 POST Login Then GET Auth Me Returns HTTP 200" line="24">
+<kw name="POST Login And GET Auth Me Should Return 200" owner="auth_keywords">
+<kw name="Login With Available Credentials And Return Token" owner="auth_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.208869" level="INFO">${primary_payload} = {'username': 'kminchelle', 'password': '0lelplR'}</msg>
+<var>${primary_payload}</var>
+<arg>username=${AUTH_USERNAME}</arg>
+<arg>password=${AUTH_PASSWORD}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.208613" elapsed="0.000384"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:43.328205" level="INFO">POST Request : url=https://dummyjson.com/auth/login 
+ path_url=/auth/login 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '49'} 
+ body=b'{"username": "kminchelle", "password": "0lelplR"}' 
+ </msg>
+<msg time="2026-05-23T13:18:43.328469" level="INFO">POST Response : url=https://dummyjson.com/auth/login 
+ status=400, reason=Bad Request 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '33', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'etag': 'W/"21-dBEoW0UmTF+EGUMaprEp9/8zNNA"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '99', 'x-ratelimit-reset': '1779535133', 'x-xss-protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2BVCnTK2WyT5tbxKkEEc3fD%2FoJIjjE0rS%2FWtwcV07z9V%2BN%2Fv%2B5Ad%2F7EmHJuUkshPSojghQoBmVMaOtbIZuQ2HPL19jjs92TjBt2MJ%2F%2BB%2BO66DqxBpmUlF4M5aHf8XujgOUMWmXicgMuhCfBKa"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a003a9583e3edba5-FRA'} 
+ body={"message":"Invalid credentials"} 
+ </msg>
+<msg time="2026-05-23T13:18:43.328789" level="INFO">${primary_response} = &lt;Response [400]&gt;</msg>
+<var>${primary_response}</var>
+<arg>dummyjson</arg>
+<arg>${AUTH_LOGIN_PATH}</arg>
+<arg>json=${primary_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.209126" elapsed="0.119721"/>
+</kw>
+<if>
+<branch type="IF" condition="${primary_response.status_code} == 200">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${primary_response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-05-23T13:18:43.330519" elapsed="0.000057"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${primary_body}</var>
+<arg>$primary_response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-05-23T13:18:43.330803" elapsed="0.000038"/>
+</kw>
+<kw name="Get Login Response Schema" owner="schema_keywords">
+<var>${login_schema}</var>
+<status status="NOT RUN" start="2026-05-23T13:18:43.331219" elapsed="0.000053"/>
+</kw>
+<kw name="Validate Json Schema" owner="schema_validator">
+<arg>${primary_body}</arg>
+<arg>${login_schema}</arg>
+<doc>Validate a JSON-like response body against a JSON schema.</doc>
+<status status="NOT RUN" start="2026-05-23T13:18:43.331449" elapsed="0.000036"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${primary_body}[username]</arg>
+<arg>${AUTH_USERNAME}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="NOT RUN" start="2026-05-23T13:18:43.331682" elapsed="0.000036"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<arg>${primary_body}[accessToken]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="NOT RUN" start="2026-05-23T13:18:43.331952" elapsed="0.000034"/>
+</kw>
+<return>
+<value>${primary_body}[accessToken]</value>
+<status status="NOT RUN" start="2026-05-23T13:18:43.332111" elapsed="0.000048"/>
+</return>
+<status status="NOT RUN" start="2026-05-23T13:18:43.329230" elapsed="0.003011"/>
+</branch>
+<status status="PASS" start="2026-05-23T13:18:43.329115" elapsed="0.003401"/>
+</if>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.333608" level="INFO">${fallback_payload} = {'username': 'emilys', 'password': 'emilyspass'}</msg>
+<var>${fallback_payload}</var>
+<arg>username=${FALLBACK_USERNAME}</arg>
+<arg>password=${FALLBACK_PASSWORD}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.332913" elapsed="0.000756"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:43.453353" level="INFO">POST Request : url=https://dummyjson.com/auth/login 
+ path_url=/auth/login 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '48'} 
+ body=b'{"username": "emilys", "password": "emilyspass"}' 
+ </msg>
+<msg time="2026-05-23T13:18:43.453573" level="INFO">POST Response : url=https://dummyjson.com/auth/login 
+ status=200, reason=OK 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'etag': 'W/"3a2-3LWpk0xhcF3WjU9ZtmjSf3/21hg"', 'Set-Cookie': 'accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc3OTUzODcyM30.eZb5bDOnc0t_rUK1nVSqOFRdZsIZevljPJqvAcTCR9Y; Max-Age=3600; Path=/; Expires=Sat, 23 May 2026 12:18:43 GMT; HttpOnly; Secure, refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc4MjEyNzEyM30.05kWjMbsk0iK75AT616cmuTrtqZPpGxI6mVA7NWNDPo; Max-Age=3600; Path=/; Expires=Sat, 23 May 2026 12:18:43 GMT; HttpOnly; Secure', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '98', 'x-ratelimit-reset': '1779535133', 'x-xss-protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=BnjL36EafzKFXm84%2BbhIktoSrApH9QwpNelviIfte5woh68jrpG0Tf3K%2F9Epnrq0ZJ9nZkRTj%2B8cVTL%2BP6zfPLWZtEU%2F5IQSuKCAgpHxsgn1rfMPhLBSzUgWJuUo%2FDc%2By9uW%2FM5XcV0D2Dne"}]}', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a003a958e828dba5-FRA'} 
+ body={"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc3OTUzODcyM30.eZb5bDOnc0t_rUK1nVSqOFRdZsIZevljPJqvAcTCR9Y","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc4MjEyNzEyM30.05kWjMbsk0iK75AT616cmuTrtqZPpGxI6mVA7NWNDPo","id":1,"username":"emilys","email":"emily.johnson@x.dummyjson.com","firstName":"Emily","lastName":"Johnson","gender":"female","image":"https://dummyjson.com/icon/emilys/128"} 
+ </msg>
+<msg time="2026-05-23T13:18:43.453814" level="INFO">${fallback_response} = &lt;Response [200]&gt;</msg>
+<var>${fallback_response}</var>
+<arg>dummyjson</arg>
+<arg>${AUTH_LOGIN_PATH}</arg>
+<arg>json=${fallback_payload}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.333893" elapsed="0.119971"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.455240" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${fallback_response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.454281" elapsed="0.001070"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.456021" level="INFO">${fallback_body} = {'accessToken': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLC...</msg>
+<var>${fallback_body}</var>
+<arg>$fallback_response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.455571" elapsed="0.000501"/>
+</kw>
+<kw name="Get Login Response Schema" owner="schema_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.457084" level="INFO">${schema} = {'type': 'object', 'required': ['id', 'username', 'accessToken'], 'properties': {'id': {'type': 'integer'}, 'username': {'type': 'string'}, 'accessToken': {'type': 'string'}}}</msg>
+<var>${schema}</var>
+<arg>{"type": "object", "required": ["id", "username", "accessToken"], "properties": {"id": {"type": "integer"}, "username": {"type": "string"}, "accessToken": {"type": "string"}}}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.456729" elapsed="0.000399"/>
+</kw>
+<return>
+<value>${schema}</value>
+<status status="PASS" start="2026-05-23T13:18:43.457230" elapsed="0.000079"/>
+</return>
+<msg time="2026-05-23T13:18:43.457513" level="INFO">${login_schema} = {'type': 'object', 'required': ['id', 'username', 'accessToken'], 'properties': {'id': {'type': 'integer'}, 'username': {'type': 'string'}, 'accessToken': {'type': 'string'}}}</msg>
+<var>${login_schema}</var>
+<status status="PASS" start="2026-05-23T13:18:43.456363" elapsed="0.001193"/>
+</kw>
+<kw name="Validate Json Schema" owner="schema_validator">
+<arg>${fallback_body}</arg>
+<arg>${login_schema}</arg>
+<doc>Validate a JSON-like response body against a JSON schema.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.457719" elapsed="0.004110"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.462336" level="INFO">Length is 360.</msg>
+<arg>${fallback_body}[accessToken]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.462071" elapsed="0.000337"/>
+</kw>
+<return>
+<value>${fallback_body}[accessToken]</value>
+<status status="PASS" start="2026-05-23T13:18:43.462491" elapsed="0.000060"/>
+</return>
+<msg time="2026-05-23T13:18:43.462766" level="INFO">${token} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1...</msg>
+<var>${token}</var>
+<status status="PASS" start="2026-05-23T13:18:43.208387" elapsed="0.254482"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.463521" level="INFO">${headers} = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6Ikpva...</msg>
+<var>${headers}</var>
+<arg>Authorization=Bearer ${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.463087" elapsed="0.000484"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:43.578946" level="INFO">GET Request : url=https://dummyjson.com/auth/me 
+ path_url=/auth/me 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc3OTUzODcyM30.eZb5bDOnc0t_rUK1nVSqOFRdZsIZevljPJqvAcTCR9Y', 'Cookie': 'accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc3OTUzODcyM30.eZb5bDOnc0t_rUK1nVSqOFRdZsIZevljPJqvAcTCR9Y; refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc4MjEyNzEyM30.05kWjMbsk0iK75AT616cmuTrtqZPpGxI6mVA7NWNDPo'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:43.579227" level="INFO">GET Response : url=https://dummyjson.com/auth/me 
+ status=200, reason=OK 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=x%2BNc8myA5Yk7agFFsytcVSLOQzVbUQEEd1wLZunYPNSouZ4BsU9pjaPHjJ1KXVXiAamsQieHUE%2Fz%2FK1S3WUkSda6epvU8CF4hwiR42LqqP39XDP%2FvbYLNgQQu%2FBq%2B%2BnjofQNWJk9mFwvzRDo"}]}', 'etag': 'W/"58f-CoL/KoXlW3x1PtqQr3wqPsXj6DE"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '98', 'x-ratelimit-reset': '1779535133', 'x-xss-protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a003a959ca76dba5-FRA'} 
+ body={"id":1,"firstName":"Emily","lastName":"Johnson","maidenName":"Smith","age":29,"gender":"female","email":"emily.johnson@x.dummyjson.com","phone":"+81 965-431-3024","username":"emilys","password":"emilyspass","birthDate":"1996-5-30","image":"https://dummyjson.com/icon/emilys/128","bloodGroup":"O-","height":193.24,"weight":63.16,"eyeColor":"Green","hair":{"color":"Brown","type":"Curly"},"ip":"42.48.100.32","address":{"address":"626 Main Street","city":"Phoenix","state":"Mississippi","stateCode":"MS","postalCode":"29112","coordinates":{"lat":-77.16213,"lng":-92.084824},"country":"United States"},"macAddress":"47:fa:41:18:ec:eb","university":"University of Wisconsin--Madison","bank":{"cardExpire":"05/28","cardNumber":"3693233511855044","cardType":"Diners Club International","currency":"GBP","iban":"GB74MH2UZLR9TRPHYNU8F8"},"company":{"department":"Engineering","name":"Dooley, Kozey and Cronin","title":"Sales Manager","address":{"address":"263 Tenth Street","city":"San Francisco","state":"Wisconsin","stateCode":"WI","postalCode":"37657","coordinates":{"lat":71.814525,"lng":-161.150263},"country":"United States"}},"ein":"977-175","ssn":"900-590-289","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.93 Safari/537.36","crypto":{"coin":"Bitcoin","wallet":"0xb9fc2fe63b2a6c003f1c324c3bfa53259162181a","network":"Ethereum (ERC20)"},"role":"admin"} 
+ </msg>
+<msg time="2026-05-23T13:18:43.579521" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>dummyjson</arg>
+<arg>${AUTH_ME_PATH}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.463766" elapsed="0.115811"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.580926" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.579927" elapsed="0.001140"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.581883" level="INFO">${body} = {'id': 1, 'firstName': 'Emily', 'lastName': 'Johnson', 'maidenName': 'Smith', 'age': 29, 'gender': 'female', 'email': 'emily.johnson@x.dummyjson.com', 'phone': '+81 965-431-3024', 'username': 'emilys'...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.581317" elapsed="0.000624"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.582161" elapsed="0.000280"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>username</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.582654" elapsed="0.000253"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${body}</arg>
+<arg>email</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.583120" elapsed="0.000230"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.583747" level="INFO">Length is 6.</msg>
+<arg>${body}[username]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.583536" elapsed="0.000289"/>
+</kw>
+<kw name="Get Auth Me Response Schema" owner="schema_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.585834" level="INFO">${schema} = {'type': 'object', 'required': ['id', 'username', 'email'], 'properties': {'id': {'type': 'integer'}, 'username': {'type': 'string'}, 'email': {'type': 'string'}}}</msg>
+<var>${schema}</var>
+<arg>{"type": "object", "required": ["id", "username", "email"], "properties": {"id": {"type": "integer"}, "username": {"type": "string"}, "email": {"type": "string"}}}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.585347" elapsed="0.000553"/>
+</kw>
+<return>
+<value>${schema}</value>
+<status status="PASS" start="2026-05-23T13:18:43.586026" elapsed="0.000096"/>
+</return>
+<msg time="2026-05-23T13:18:43.586371" level="INFO">${schema} = {'type': 'object', 'required': ['id', 'username', 'email'], 'properties': {'id': {'type': 'integer'}, 'username': {'type': 'string'}, 'email': {'type': 'string'}}}</msg>
+<var>${schema}</var>
+<status status="PASS" start="2026-05-23T13:18:43.584568" elapsed="0.001915"/>
+</kw>
+<kw name="Validate Json Schema" owner="schema_validator">
+<arg>${body}</arg>
+<arg>${schema}</arg>
+<doc>Validate a JSON-like response body against a JSON schema.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.586678" elapsed="0.003969"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:43.207960" elapsed="0.382841"/>
+</kw>
+<doc>Validate login flow and authenticated access to /auth/me.</doc>
+<tag>auth</tag>
+<tag>get</tag>
+<tag>post</tag>
+<status status="PASS" start="2026-05-23T13:18:43.207386" elapsed="0.384877"/>
+</test>
+<test id="s1-t5" name="05 PUT And DELETE Product Return HTTP 200" line="29">
+<kw name="PUT And DELETE Product Should Return 200" owner="product_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-23T13:18:43.596301" level="INFO">${payload} = {'title': 'Updated by Robot Framework'}</msg>
+<var>${payload}</var>
+<arg>title=Updated by Robot Framework</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.595884" elapsed="0.000471"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:44.005308" level="INFO">PUT Request : url=https://dummyjson.com/products/1 
+ path_url=/products/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc3OTUzODcyM30.eZb5bDOnc0t_rUK1nVSqOFRdZsIZevljPJqvAcTCR9Y; refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc4MjEyNzEyM30.05kWjMbsk0iK75AT616cmuTrtqZPpGxI6mVA7NWNDPo', 'Content-Length': '39'} 
+ body=b'{"title": "Updated by Robot Framework"}' 
+ </msg>
+<msg time="2026-05-23T13:18:44.005582" level="INFO">PUT Response : url=https://dummyjson.com/products/1 
+ status=200, reason=OK 
+ headers={'Date': 'Sat, 23 May 2026 11:18:43 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'etag': 'W/"223-ksLEuI8qZTIigZ9lYhV6hTUCBx0"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '99', 'x-ratelimit-reset': '1779535133', 'x-xss-protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2FWqnC8CaHpwQJCKKsv6iAsPn2HmzJUbXAhEEB%2Fr9Ab8OYTu55ucafvdUX5BRd0jCDTZSg1lzeMcoddd8AIu62teHZ1ZV4%2BpVEelQRFURm%2BNaZvUGgfxRoJeQlOP0KJ3U%2BbZKXQKB%2FUEM2NMx"}]}', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a003a95a9c95dba5-FRA'} 
+ body={"id":1,"title":"Updated by Robot Framework","price":9.99,"discountPercentage":10.48,"stock":99,"rating":2.56,"images":["https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"],"thumbnail":"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp","description":"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.","brand":"Essence","category":"beauty"} 
+ </msg>
+<msg time="2026-05-23T13:18:44.005915" level="INFO">${put_response} = &lt;Response [200]&gt;</msg>
+<var>${put_response}</var>
+<arg>dummyjson</arg>
+<arg>${PRODUCT_PATH}</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:43.596554" elapsed="0.409421"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.007483" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${put_response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.006390" elapsed="0.001218"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.008453" level="INFO">${put_body} = {'id': 1, 'title': 'Updated by Robot Framework', 'price': 9.99, 'discountPercentage': 10.48, 'stock': 99, 'rating': 2.56, 'images': ['https://cdn.dummyjson.com/product-images/beauty/essence-mascara-la...</msg>
+<var>${put_body}</var>
+<arg>$put_response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.007866" elapsed="0.000648"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${put_body}</arg>
+<arg>id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.008741" elapsed="0.000282"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${put_body}</arg>
+<arg>title</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.009248" elapsed="0.000248"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${put_body}[title]</arg>
+<arg>Updated by Robot Framework</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.009966" elapsed="0.000484"/>
+</kw>
+<kw name="Get Product Response Schema" owner="schema_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.011587" level="INFO">${schema} = {'type': 'object', 'required': ['id', 'title', 'price'], 'properties': {'id': {'type': 'integer'}, 'title': {'type': 'string'}, 'price': {'type': 'number'}}}</msg>
+<var>${schema}</var>
+<arg>{"type": "object", "required": ["id", "title", "price"], "properties": {"id": {"type": "integer"}, "title": {"type": "string"}, "price": {"type": "number"}}}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.011180" elapsed="0.000459"/>
+</kw>
+<return>
+<value>${schema}</value>
+<status status="PASS" start="2026-05-23T13:18:44.011742" elapsed="0.000078"/>
+</return>
+<msg time="2026-05-23T13:18:44.012029" level="INFO">${product_schema} = {'type': 'object', 'required': ['id', 'title', 'price'], 'properties': {'id': {'type': 'integer'}, 'title': {'type': 'string'}, 'price': {'type': 'number'}}}</msg>
+<var>${product_schema}</var>
+<status status="PASS" start="2026-05-23T13:18:44.010792" elapsed="0.001280"/>
+</kw>
+<kw name="Validate Json Schema" owner="schema_validator">
+<arg>${put_body}</arg>
+<arg>${product_schema}</arg>
+<doc>Validate a JSON-like response body against a JSON schema.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.012584" elapsed="0.003981"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:44.135906" level="INFO">DELETE Request : url=https://dummyjson.com/products/1 
+ path_url=/products/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc3OTUzODcyM30.eZb5bDOnc0t_rUK1nVSqOFRdZsIZevljPJqvAcTCR9Y; refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc4MjEyNzEyM30.05kWjMbsk0iK75AT616cmuTrtqZPpGxI6mVA7NWNDPo', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:44.136256" level="INFO">DELETE Response : url=https://dummyjson.com/products/1 
+ status=200, reason=OK 
+ headers={'Date': 'Sat, 23 May 2026 11:18:44 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ml5g4JGkOPKrFuSRWB4kFk3CQ25hZ8hkW3P%2FJxbRba0dFIQD2l7s7rW1TRcDVBj7lXydwXa8p3Y2i9aBXS2HtqEXY9jT5E6bnIt1eOeNc%2Frd83VTOCNWVNMmkdB%2BeDOLzz1BbgBSN62IEW3q"}]}', 'etag': 'W/"61e-1COappl0MkiIZgSEA4DDB61oY+A"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '97', 'x-ratelimit-reset': '1779535133', 'x-xss-protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a003a95d3c1bdba5-FRA'} 
+ body={"id":1,"title":"Essence Mascara Lash Princess","description":"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.","category":"beauty","price":9.99,"discountPercentage":10.48,"rating":2.56,"stock":99,"tags":["beauty","mascara"],"brand":"Essence","sku":"BEA-ESS-ESS-001","weight":4,"dimensions":{"width":15.14,"height":13.08,"depth":22.99},"warrantyInformation":"1 week warranty","shippingInformation":"Ships in 3-5 business days","availabilityStatus":"In Stock","reviews":[{"rating":3,"comment":"Would not recommend!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"},{"rating":4,"comment":"Very satisfied!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Lucas Gordon","reviewerEmail":"lucas.gordon@x.dummyjson.com"},{"rating":5,"comment":"Highly impressed!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"}],"returnPolicy":"No return policy","minimumOrderQuantity":48,"meta":{"createdAt":"2025-04-30T09:41:02.053Z","updatedAt":"2025-04-30T09:41:02.053Z","barcode":"5784719087687","qrCode":"https://cdn.dummyjson.com/public/qr-code.png"},"images":["https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"],"thumbnail":"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp","isDeleted":true,"deletedOn":"2026-05-23T11:18:44.084Z"} 
+ </msg>
+<msg time="2026-05-23T13:18:44.136573" level="INFO">${delete_response} = &lt;Response [200]&gt;</msg>
+<var>${delete_response}</var>
+<arg>dummyjson</arg>
+<arg>${PRODUCT_PATH}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.016849" elapsed="0.119783"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.138028" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${delete_response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.136998" elapsed="0.001151"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.138906" level="INFO">${delete_body} = {'id': 1, 'title': 'Essence Mascara Lash Princess', 'description': 'The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes wit...</msg>
+<var>${delete_body}</var>
+<arg>$delete_response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.138392" elapsed="0.000564"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${delete_body}</arg>
+<arg>isDeleted</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.139141" elapsed="0.000228"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${delete_body}[isDeleted]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.139538" elapsed="0.000205"/>
+</kw>
+<kw name="Get Delete Response Schema" owner="schema_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.142492" level="INFO">${schema} = {'type': 'object', 'required': ['id', 'isDeleted', 'deletedOn'], 'properties': {'id': {'type': 'integer'}, 'isDeleted': {'type': 'boolean'}, 'deletedOn': {'type': 'string'}}}</msg>
+<var>${schema}</var>
+<arg>{"type": "object", "required": ["id", "isDeleted", "deletedOn"], "properties": {"id": {"type": "integer"}, "isDeleted": {"type": "boolean"}, "deletedOn": {"type": "string"}}}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.140400" elapsed="0.002188"/>
+</kw>
+<return>
+<value>${schema}</value>
+<status status="PASS" start="2026-05-23T13:18:44.142770" elapsed="0.000095"/>
+</return>
+<msg time="2026-05-23T13:18:44.143288" level="INFO">${delete_schema} = {'type': 'object', 'required': ['id', 'isDeleted', 'deletedOn'], 'properties': {'id': {'type': 'integer'}, 'isDeleted': {'type': 'boolean'}, 'deletedOn': {'type': 'string'}}}</msg>
+<var>${delete_schema}</var>
+<status status="PASS" start="2026-05-23T13:18:44.140013" elapsed="0.003617"/>
+</kw>
+<kw name="Validate Json Schema" owner="schema_validator">
+<arg>${delete_body}</arg>
+<arg>${delete_schema}</arg>
+<doc>Validate a JSON-like response body against a JSON schema.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.144004" elapsed="0.003275"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:43.595230" elapsed="0.552183"/>
+</kw>
+<doc>Validate update and delete operations for product endpoint.</doc>
+<tag>delete</tag>
+<tag>put</tag>
+<status status="PASS" start="2026-05-23T13:18:43.593931" elapsed="0.554224"/>
+</test>
+<test id="s1-t6" name="06 GET Product Returns HTTP 200 With Full Schema Validation" line="34">
+<kw name="GET Product Should Return 200 With Full Schema" owner="product_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:44.180455" level="INFO">GET Request : url=https://dummyjson.com/products/1 
+ path_url=/products/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc3OTUzODcyM30.eZb5bDOnc0t_rUK1nVSqOFRdZsIZevljPJqvAcTCR9Y; refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3Nzk1MzUxMjMsImV4cCI6MTc4MjEyNzEyM30.05kWjMbsk0iK75AT616cmuTrtqZPpGxI6mVA7NWNDPo'} 
+ body=None 
+ </msg>
+<msg time="2026-05-23T13:18:44.180681" level="INFO">GET Response : url=https://dummyjson.com/products/1 
+ status=200, reason=OK 
+ headers={'Date': 'Sat, 23 May 2026 11:18:44 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=r4r7mRjavyu8Gfm7sSsnMJ6z5Uwzwevc70%2FSLlf0uhwfx5uIvxhoz0R60FQ3vj2QuTwXw%2Bp0b9K4Nhr%2Fr2ERKX6mnlIM5r1WKXoiQUSDGRWGwE1Cauw0TivaOZHJEP6y9FeFDKyjsRhACtNp"}]}', 'etag': 'W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'vary': 'Origin, Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-dns-prefetch-control': 'off', 'x-download-options': 'noopen', 'x-frame-options': 'SAMEORIGIN', 'x-ratelimit-limit': '100', 'x-ratelimit-remaining': '99', 'x-ratelimit-reset': '1779283629', 'x-xss-protection': '1; mode=block', 'Age': '251496', 'Cache-Control': 'no-store', 'cf-cache-status': 'HIT', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Content-Encoding': 'zstd', 'Server': 'cloudflare', 'CF-RAY': 'a003a95e1e53dba5-FRA'} 
+ body={"id":1,"title":"Essence Mascara Lash Princess","description":"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.","category":"beauty","price":9.99,"discountPercentage":10.48,"rating":2.56,"stock":99,"tags":["beauty","mascara"],"brand":"Essence","sku":"BEA-ESS-ESS-001","weight":4,"dimensions":{"width":15.14,"height":13.08,"depth":22.99},"warrantyInformation":"1 week warranty","shippingInformation":"Ships in 3-5 business days","availabilityStatus":"In Stock","reviews":[{"rating":3,"comment":"Would not recommend!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"},{"rating":4,"comment":"Very satisfied!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Lucas Gordon","reviewerEmail":"lucas.gordon@x.dummyjson.com"},{"rating":5,"comment":"Highly impressed!","date":"2025-04-30T09:41:02.053Z","reviewerName":"Eleanor Collins","reviewerEmail":"eleanor.collins@x.dummyjson.com"}],"returnPolicy":"No return policy","minimumOrderQuantity":48,"meta":{"createdAt":"2025-04-30T09:41:02.053Z","updatedAt":"2025-04-30T09:41:02.053Z","barcode":"5784719087687","qrCode":"https://cdn.dummyjson.com/public/qr-code.png"},"images":["https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"],"thumbnail":"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"} 
+ </msg>
+<msg time="2026-05-23T13:18:44.180963" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>dummyjson</arg>
+<arg>${PRODUCT_PATH}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.152068" elapsed="0.028946"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.182256" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.181339" elapsed="0.001018"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.183080" level="INFO">${body} = {'id': 1, 'title': 'Essence Mascara Lash Princess', 'description': 'The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes wit...</msg>
+<var>${body}</var>
+<arg>$response.json()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.182564" elapsed="0.000563"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.183566" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${body}[id]</arg>
+<arg>1</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.183334" elapsed="0.000316"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.183976" level="INFO">Length is 29.</msg>
+<arg>${body}[title]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.183808" elapsed="0.000227"/>
+</kw>
+<kw name="Get Product Full Response Schema" owner="schema_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-23T13:18:44.185910" level="INFO">${schema} = {'type': 'object', 'additionalProperties': False, 'required': ['id', 'title', 'description', 'category', 'price', 'discountPercentage', 'rating', 'stock', 'tags', 'brand', 'sku', 'weight', 'dimensions...</msg>
+<var>${schema}</var>
+<arg>{"type": "object", "additionalProperties": False, "required": ["id", "title", "description", "category", "price", "discountPercentage", "rating", "stock", "tags", "brand", "sku", "weight", "dimensions", "warrantyInformation", "shippingInformation", "availabilityStatus", "reviews", "returnPolicy", "minimumOrderQuantity", "meta", "images", "thumbnail"], "properties": {"id": {"type": "integer"}, "title": {"type": "string"}, "description": {"type": "string"}, "category": {"type": "string"}, "price": {"type": "number"}, "discountPercentage": {"type": "number"}, "rating": {"type": "number"}, "stock": {"type": "integer"}, "tags": {"type": "array", "items": {"type": "string"}}, "brand": {"type": "string"}, "sku": {"type": "string"}, "weight": {"type": "number"}, "dimensions": {"type": "object", "additionalProperties": False, "required": ["width", "height", "depth"], "properties": {"width": {"type": "number"}, "height": {"type": "number"}, "depth": {"type": "number"}}}, "warrantyInformation": {"type": "string"}, "shippingInformation": {"type": "string"}, "availabilityStatus": {"type": "string"}, "reviews": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["rating", "comment", "date", "reviewerName", "reviewerEmail"], "properties": {"rating": {"type": "number"}, "comment": {"type": "string"}, "date": {"type": "string"}, "reviewerName": {"type": "string"}, "reviewerEmail": {"type": "string"}}}}, "returnPolicy": {"type": "string"}, "minimumOrderQuantity": {"type": "integer"}, "meta": {"type": "object", "additionalProperties": False, "required": ["createdAt", "updatedAt", "barcode", "qrCode"], "properties": {"createdAt": {"type": "string"}, "updatedAt": {"type": "string"}, "barcode": {"type": "string"}, "qrCode": {"type": "string"}}}, "images": {"type": "array", "items": {"type": "string"}}, "thumbnail": {"type": "string"}}}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.184709" elapsed="0.001262"/>
+</kw>
+<return>
+<value>${schema}</value>
+<status status="PASS" start="2026-05-23T13:18:44.186082" elapsed="0.000076"/>
+</return>
+<msg time="2026-05-23T13:18:44.186382" level="INFO">${schema} = {'type': 'object', 'additionalProperties': False, 'required': ['id', 'title', 'description', 'category', 'price', 'discountPercentage', 'rating', 'stock', 'tags', 'brand', 'sku', 'weight', 'dimensions...</msg>
+<var>${schema}</var>
+<status status="PASS" start="2026-05-23T13:18:44.184315" elapsed="0.002103"/>
+</kw>
+<kw name="Validate Json Schema" owner="schema_validator">
+<arg>${body}</arg>
+<arg>${schema}</arg>
+<doc>Validate a JSON-like response body against a JSON schema.</doc>
+<status status="PASS" start="2026-05-23T13:18:44.186559" elapsed="0.028021"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:44.151655" elapsed="0.063102"/>
+</kw>
+<doc>Validate GET /products/1 response against strict full product schema.</doc>
+<tag>get</tag>
+<tag>schema</tag>
+<status status="PASS" start="2026-05-23T13:18:44.150646" elapsed="0.066051"/>
+</test>
+<kw name="Close API Session" owner="common_keywords" type="TEARDOWN">
+<kw name="Delete All Sessions" owner="RequestsLibrary">
+<msg time="2026-05-23T13:18:44.220903" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2026-05-23T13:18:44.220760" elapsed="0.000303"/>
+</kw>
+<status status="PASS" start="2026-05-23T13:18:44.220367" elapsed="0.000802"/>
+</kw>
+<doc>Simple API smoke tests for https://dummyjson.com using Robot Framework RequestsLibrary.</doc>
+<status status="PASS" start="2026-05-23T13:18:34.020959" elapsed="10.200263"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="2" fail="0" skip="0">auth</stat>
+<stat pass="1" fail="0" skip="0">cache</stat>
+<stat pass="1" fail="0" skip="0">delete</stat>
+<stat pass="5" fail="0" skip="0">get</stat>
+<stat pass="1" fail="0" skip="0">post</stat>
+<stat pass="1" fail="0" skip="0">put</stat>
+<stat pass="1" fail="0" skip="0">schema</stat>
+<stat pass="1" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Dummyjson Api Tests" id="s1" pass="6" fail="0" skip="0">Dummyjson Api Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
